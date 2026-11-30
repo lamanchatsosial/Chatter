@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemuManis - Temui Pasangan Jiwa Kartun Anda</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Quicksand untuk tipografi bulat yang mesra & ceria -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        pinkPastel: '#FFF0F5',
+                        pinkSoft: '#FFB6C1',
+                        pinkHot: '#FF69B4',
+                        pinkDeep: '#FF1493',
+                        roseBerry: '#E11D48',
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'float-medium': 'float 4s ease-in-out infinite',
+                        'float-fast': 'float 3s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.5s infinite',
+                        'wiggle': 'wiggle 2s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'drift': 'drift 25s linear infinite',
+                        'drift-reverse': 'driftReverse 30s linear infinite',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(255, 20, 147, 0.5), 0 0 30px rgba(255, 105, 180, 0.3)' },
+                            '50%': { boxShadow: '0 0 25px rgba(255, 20, 147, 0.85), 0 0 45px rgba(255, 105, 180, 0.6)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        drift: {
+                            '0%': { transform: 'translateX(-10vw)' },
+                            '100%': { transform: 'translateX(110vw)' },
+                        },
+                        driftReverse: {
+                            '0%': { transform: 'translateX(110vw)' },
+                            '100%': { transform: 'translateX(-10vw)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '15%': { transform: 'scale(1.18)' },
+                            '30%': { transform: 'scale(1)' },
+                            '45%': { transform: 'scale(1.12)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EE 45%, #FFD6E7 100%);
+            overflow-x: hidden;
+            color: #4A152C;
+        }
+
+        h1, h2, h3, h4, .font-cartoon {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Custom Scrollbar Pink */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FF69B4, #FF1493);
+            border-radius: 9999px;
+            border: 2px solid #FFF0F5;
+        }
+
+        /* Glassmorphism Pink Card */
+        .glass-pink {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 182, 193, 0.75);
+            box-shadow: 0 15px 35px -5px rgba(255, 20, 147, 0.15), 0 8px 15px -6px rgba(255, 105, 180, 0.1);
+        }
+
+        /* 3D Cartoon Button Effect */
+        .btn-cartoon {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 #C71585, 0 12px 20px rgba(255, 20, 147, 0.35);
+        }
+        .btn-cartoon:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 9px 0 #C71585, 0 16px 25px rgba(255, 20, 147, 0.45);
+        }
+        .btn-cartoon:active {
+            transform: translateY(4px) scale(0.98);
+            box-shadow: 0 2px 0 #C71585, 0 5px 10px rgba(255, 20, 147, 0.3);
+        }
+
+        .btn-cartoon-soft {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 0 #F472B6, 0 10px 15px rgba(244, 114, 182, 0.25);
+        }
+        .btn-cartoon-soft:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #F472B6, 0 12px 20px rgba(244, 114, 182, 0.35);
+        }
+        .btn-cartoon-soft:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #F472B6;
+        }
+
+        /* Swipe Card Fly-out Animations */
+        .swipe-right {
+            animation: flyRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .swipe-left {
+            animation: flyLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .swipe-super {
+            animation: flyUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes flyRight {
+            0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateX(130%) rotate(25deg); opacity: 0; }
+        }
+        @keyframes flyLeft {
+            0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateX(-130%) rotate(-25deg); opacity: 0; }
+        }
+        @keyframes flyUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-130%) scale(1.1); opacity: 0; }
+        }
+
+        /* Rising Hearts Particle Animation */
+        @keyframes riseHeart {
+            0% {
+                transform: translateY(105vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-15vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .rising-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: riseHeart linear infinite;
+        }
+
+        /* Sparkle Twinkle */
+        @keyframes twinkle {
+            0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.4; }
+            50% { transform: scale(1.25) rotate(45deg); opacity: 1; }
+        }
+        .sparkle-star {
+            animation: twinkle 2.4s ease-in-out infinite;
+        }
+
+        /* Modal Bounce Entry */
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            70% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in {
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-pinkDeep selection:text-white">
+
+    <!-- =====================================================================
+         LATAR BELAKANG ANIMASI HD (AWAN, BOKEH, HATI TERAPUNG & BINTANG)
+    ====================================================================== -->
+    <div id="animated-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Soft Pulsing Bokeh Blobs -->
+        <div class="absolute top-10 left-10 w-72 h-72 bg-pink-300/40 rounded-full blur-3xl animate-float-slow"></div>
+        <div class="absolute top-1/3 right-12 w-96 h-96 bg-rose-300/35 rounded-full blur-3xl animate-float-medium"></div>
+        <div class="absolute bottom-10 left-1/4 w-80 h-80 bg-fuchsia-300/30 rounded-full blur-3xl animate-float-fast"></div>
+
+        <!-- Drifting HD Vector Cartoon Clouds -->
+        <svg class="absolute top-20 left-0 w-44 h-24 text-white/75 animate-drift" viewBox="0 0 200 100" fill="currentColor">
+            <path d="M45,80 L155,80 C175,80 190,65 190,48 C190,32 178,19 162,17 C157,7 146,0 133,0 C118,0 105,10 101,23 C95,19 88,17 80,17 C62,17 48,30 46,47 C32,49 20,61 20,75 C20,78 31,80 45,80 Z"/>
+        </svg>
+        <svg class="absolute top-52 left-0 w-56 h-28 text-white/60 animate-drift-reverse" viewBox="0 0 200 100" fill="currentColor">
+            <path d="M45,80 L155,80 C175,80 190,65 190,48 C190,32 178,19 162,17 C157,7 146,0 133,0 C118,0 105,10 101,23 C95,19 88,17 80,17 C62,17 48,30 46,47 C32,49 20,61 20,75 C20,78 31,80 45,80 Z"/>
+        </svg>
+
+        <!-- Sparkling HD Stars -->
+        <svg class="sparkle-star absolute top-28 right-1/4 w-8 h-8 text-yellow-300 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+        </svg>
+        <svg class="sparkle-star absolute bottom-32 left-16 w-7 h-7 text-pink-400" style="animation-delay: 0.8s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+        </svg>
+        <svg class="sparkle-star absolute top-1/2 left-10 w-6 h-6 text-amber-300" style="animation-delay: 1.5s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+        </svg>
+
+        <!-- Container untuk Hati Terapung Dinamik (Dijana melalui JS) -->
+        <div id="floating-hearts-container"></div>
+    </div>
+
+    <!-- =====================================================================
+         1. BAR NAVIGASI (NAVBAR)
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 px-4 py-3">
+        <nav class="max-w-6xl mx-auto glass-pink rounded-full px-5 py-3 flex items-center justify-between">
+            <!-- Logo Kartun TemuManis -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-pinkDeep to-pinkHot flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7 text-white animate-heartbeat" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-yellow-300 rounded-full border-2 border-white"></span>
+                </div>
+                <div>
+                    <span class="font-cartoon text-2xl font-bold bg-gradient-to-r from-pinkDeep via-rose-500 to-pinkHot bg-clip-text text-transparent tracking-wide">
+                        TemuManis
+                    </span>
+                    <span class="hidden sm:inline-block ml-1.5 text-[11px] font-bold uppercase tracking-wider bg-pink-100 text-pinkDeep px-2 py-0.5 rounded-full border border-pink-300">
+                        HD Kartun
+                    </span>
+                </div>
+            </a>
+
+            <!-- Pautan Navigasi Desktop -->
+            <div class="hidden md:flex items-center gap-7 font-bold text-rose-900">
+                <a href="#teroka" class="hover:text-pinkDeep transition-colors flex items-center gap-1.5">
+                    <span>✨</span> Teroka
+                </a>
+                <a href="#padanan-saya" class="hover:text-pinkDeep transition-colors flex items-center gap-1.5 relative">
+                    <span>💖</span> Padanan
+                    <span id="nav-match-badge" class="bg-pinkDeep text-white text-xs font-bold px-2 py-0.5 rounded-full shadow">2</span>
+                </a>
+                <button onclick="openChatDrawer()" class="hover:text-pinkDeep transition-colors flex items-center gap-1.5 relative">
+                    <span>💌</span> Mesej
+                    <span id="nav-msg-dot" class="w-2.5 h-2.5 bg-pinkDeep rounded-full animate-ping"></span>
+                </button>
+                <a href="#cara-berfungsi" class="hover:text-pinkDeep transition-colors flex items-center gap-1.5">
+                    <span>🎀</span> Cara Kerja
+                </a>
+            </div>
+
+            <!-- Butang Daftar / Profil -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="openChatDrawer()" class="md:hidden relative p-2.5 rounded-full bg-pink-100 text-pinkDeep hover:bg-pink-200 transition">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 11.5l-2.5-2.25L8 13.5l1-3.15L6.5 8.5h3.1L10.5 5.5l.9 3h3.1l-2.5 1.85 1 3.15z"/></svg>
+                    <span id="mobile-match-badge" class="absolute -top-1 -right-1 bg-pinkDeep text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">2</span>
+                </button>
+                <button onclick="openChatDrawer()" class="btn-cartoon bg-gradient-to-r from-pinkDeep to-pinkHot text-white font-cartoon font-semibold text-sm sm:text-base px-5 py-2.5 rounded-full animate-pulse-glow">
+                    Mula Sembang 💌
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         2. BAHAGIAN HERO (ILLUSTRASI KARTUN HD CHIBI ROMANTIK)
+    ====================================================================== -->
+    <section class="relative z-10 max-w-6xl mx-auto px-4 pt-8 pb-16 md:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Teks Hero & CTA -->
+            <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 bg-white/85 border-2 border-pink-300 px-4 py-1.5 rounded-full shadow-sm">
+                    <span class="text-lg animate-bounce">💘</span>
+                    <span class="text-xs sm:text-sm font-bold text-pinkDeep tracking-wide">
+                        Aplikasi Kenal Sosial Kartun #1 Di Malaysia
+                    </span>
+                </div>
+
+                <h1 class="font-cartoon text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-rose-950 drop-shadow-sm">
+                    Temui Pasangan Jiwa Anda Dalam 
+                    <span class="bg-gradient-to-r from-pinkDeep via-rose-500 to-pinkHot bg-clip-text text-transparent">
+                        Dunia Penuh Warna!
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-rose-900/85 font-semibold max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Ekspresikan diri anda dengan avatar kartun comel berdefinisi tinggi, leret profil penuh magis, dan mulakan perbualan romantik tanpa rasa kekok.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#teroka" class="w-full sm:w-auto btn-cartoon bg-gradient-to-r from-pinkDeep to-pinkHot text-white font-cartoon text-lg font-semibold px-8 py-4 rounded-full flex items-center justify-center gap-2.5">
+                        <span>Mula Mencari Jodoh</span>
+                        <svg class="w-6 h-6 animate-heartbeat" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </a>
+                    <button onclick="openChatDrawer()" class="w-full sm:w-auto btn-cartoon-soft bg-white text-pinkDeep border-2 border-pink-300 font-cartoon text-lg font-semibold px-7 py-3.5 rounded-full flex items-center justify-center gap-2 hover:bg-pink-50">
+                        <span>💬 Sembang Manis</span>
+                    </button>
+                </div>
+
+                <!-- Statistik Komuniti -->
+                <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-bold text-rose-900">
+                    <div class="flex items-center gap-2 bg-white/70 px-3.5 py-2 rounded-2xl border border-pink-200">
+                        <span class="text-xl">🥰</span>
+                        <div>
+                            <div class="font-cartoon text-pinkDeep text-base">50,000+</div>
+                            <div class="text-xs text-rose-700">Ahli Aktif</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/70 px-3.5 py-2 rounded-2xl border border-pink-200">
+                        <span class="text-xl">💑</span>
+                        <div>
+                            <div class="font-cartoon text-pinkDeep text-base">12,400+</div>
+                            <div class="text-xs text-rose-700">Pasangan Padan</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/70 px-3.5 py-2 rounded-2xl border border-pink-200">
+                        <span class="text-xl">🎨</span>
+                        <div>
+                            <div class="font-cartoon text-pinkDeep text-base">100% HD</div>
+                            <div class="text-xs text-rose-700">Avatar Vektor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ilustrasi SVG Kartun HD Dua Watak Chibi Memegang Hati Bercahaya -->
+            <div class="lg:col-span-6 flex justify-center">
+                <div class="relative w-full max-w-lg animate-float-slow">
+                    <!-- Halo Cahaya Belakang -->
+                    <div class="absolute inset-4 bg-gradient-to-tr from-pinkHot/40 via-rose-300/40 to-yellow-200/50 rounded-full blur-2xl"></div>
+                    
+                    <svg viewBox="0 0 600 500" class="relative w-full h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="bgCircleGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                                <stop offset="70%" stop-color="#FFE4EE" stop-opacity="0.85"/>
+                                <stop offset="100%" stop-color="#FFB6C1" stop-opacity="0.6"/>
+                            </radialGradient>
+                            <linearGradient id="heartGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FF69B4"/>
+                                <stop offset="50%" stop-color="#FF1493"/>
+                                <stop offset="100%" stop-color="#E11D48"/>
+                            </linearGradient>
+                            <linearGradient id="hairBoyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#4C1D95"/>
+                                <stop offset="100%" stop-color="#2E1065"/>
+                            </linearGradient>
+                            <linearGradient id="hairGirlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#BE185D"/>
+                                <stop offset="100%" stop-color="#831843"/>
+                            </linearGradient>
+                            <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="8" result="blur"/>
+                                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                            </filter>
+                        </defs>
+
+                        <!-- Bulatan Bingkai Utama -->
+                        <circle cx="300" cy="260" r="215" fill="url(#bgCircleGrad)" stroke="#FFFFFF" stroke-width="8"/>
+                        <circle cx="300" cy="260" r="200" fill="none" stroke="#FF69B4" stroke-width="3" stroke-dasharray="12 8"/>
+
+                        <!-- Burung Cinta Kartun Kiri (Lovebird 1) -->
+                        <g class="animate-float-fast" transform="translate(95, 110)">
+                            <ellipse cx="28" cy="25" rx="22" ry="18" fill="#FF85A1"/>
+                            <circle cx="42" cy="18" r="13" fill="#FF85A1"/>
+                            <!-- Sayap -->
+                            <path d="M18,22 Q28,12 36,24 Q26,32 18,22 Z" fill="#FF477E"/>
+                            <!-- Paruh -->
+                            <polygon points="54,16 63,20 54,23" fill="#FBBF24"/>
+                            <!-- Mata & Pipi -->
+                            <circle cx="45" cy="16" r="2.5" fill="#1F2937"/>
+                            <circle cx="46" cy="15" r="0.9" fill="#FFFFFF"/>
+                            <ellipse cx="42" cy="21" rx="3.5" ry="2" fill="#FF1493" opacity="0.6"/>
+                        </g>
+
+                        <!-- Burung Cinta Kartun Kanan (Lovebird 2) -->
+                        <g class="animate-float-medium" transform="translate(435, 105)">
+                            <ellipse cx="32" cy="25" rx="22" ry="18" fill="#60A5FA"/>
+                            <circle cx="18" cy="18" r="13" fill="#60A5FA"/>
+                            <path d="M42,22 Q32,12 24,24 Q34,32 42,22 Z" fill="#3B82F6"/>
+                            <polygon points="6,16 -3,20 6,23" fill="#FBBF24"/>
+                            <circle cx="15" cy="16" r="2.5" fill="#1F2937"/>
+                            <circle cx="14" cy="15" r="0.9" fill="#FFFFFF"/>
+                            <ellipse cx="18" cy="21" rx="3.5" ry="2" fill="#FF69B4" opacity="0.7"/>
+                        </g>
+
+                        <!-- WATAK CHIBI LELAKI (KIRI) -->
+                        <g transform="translate(130, 175)">
+                            <!-- Badan / Hoodie Pastel Biru-Pink -->
+                            <path d="M35,165 C35,130 115,130 115,165 L122,235 L28,235 Z" fill="#818CF8" stroke="#4F46E5" stroke-width="3"/>
+                            <path d="M58,142 L75,165 L92,142" fill="none" stroke="#E0E7FF" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Kepala Chibi -->
+                            <ellipse cx="75" cy="88" rx="58" ry="52" fill="#FFE4D6" stroke="#FDBA74" stroke-width="2.5"/>
+                            <!-- Rambut Kartun Bergaya -->
+                            <path d="M16,82 C12,35 45,15 78,18 C112,15 140,38 134,82 C125,58 110,48 92,55 C82,42 62,42 52,56 C38,48 24,58 16,82 Z" fill="url(#hairBoyGrad)"/>
+                            <!-- Mata Bersinar Besar -->
+                            <ellipse cx="54" cy="88" rx="8" ry="10" fill="#1E1B4B"/>
+                            <circle cx="51" cy="84" r="3" fill="#FFFFFF"/>
+                            <circle cx="56" cy="91" r="1.5" fill="#FFFFFF"/>
+                            <ellipse cx="96" cy="88" rx="8" ry="10" fill="#1E1B4B"/>
+                            <circle cx="93" cy="84" r="3" fill="#FFFFFF"/>
+                            <circle cx="98" cy="91" r="1.5" fill="#FFFFFF"/>
+                            <!-- Pipi Merah Jambu -->
+                            <ellipse cx="40" cy="102" rx="9" ry="5" fill="#FF69B4" opacity="0.55"/>
+                            <ellipse cx="110" cy="102" rx="9" ry="5" fill="#FF69B4" opacity="0.55"/>
+                            <!-- Senyuman Comel -->
+                            <path d="M67,106 Q75,115 83,106" fill="none" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Tangan Memegang Hati -->
+                            <circle cx="122" cy="168" r="14" fill="#FFE4D6" stroke="#FDBA74" stroke-width="2"/>
+                        </g>
+
+                        <!-- WATAK CHIBI PEREMPUAN (KANAN) -->
+                        <g transform="translate(315, 175)">
+                            <!-- Rambut Panjang Belakang -->
+                            <path d="M22,85 C10,145 15,205 32,225 L122,225 C138,205 142,145 130,85 Z" fill="url(#hairGirlGrad)"/>
+                            <!-- Badan / Gaun Pink Comel -->
+                            <path d="M35,165 C35,130 115,130 115,165 L125,235 L25,235 Z" fill="#F472B6" stroke="#DB2777" stroke-width="3"/>
+                            <!-- Kolar Putih -->
+                            <path d="M52,140 Q75,160 98,140" fill="#FFFFFF" stroke="#FBCFE8" stroke-width="2"/>
+                            <!-- Kepala Chibi -->
+                            <ellipse cx="76" cy="88" rx="56" ry="51" fill="#FFE8DC" stroke="#FDBA74" stroke-width="2.5"/>
+                            <!-- Rambut Depan & Reben Pink -->
+                            <path d="M18,84 C18,32 48,16 76,18 C105,16 134,32 134,84 C120,56 98,48 76,58 C54,48 32,56 18,84 Z" fill="url(#hairGirlGrad)"/>
+                            <!-- Reben Kartun Comel -->
+                            <g transform="translate(105, 25) rotate(18)">
+                                <path d="M0,12 L-16,2 L-16,22 Z" fill="#FF1493"/>
+                                <path d="M0,12 L16,2 L16,22 Z" fill="#FF1493"/>
+                                <circle cx="0" cy="12" r="5" fill="#FDE047"/>
+                            </g>
+                            <!-- Mata Bersinar Besar -->
+                            <ellipse cx="55" cy="88" rx="8" ry="10" fill="#3B0764"/>
+                            <circle cx="52" cy="84" r="3" fill="#FFFFFF"/>
+                            <circle cx="57" cy="91" r="1.5" fill="#FFFFFF"/>
+                            <ellipse cx="97" cy="88" rx="8" ry="10" fill="#3B0764"/>
+                            <circle cx="94" cy="84" r="3" fill="#FFFFFF"/>
+                            <circle cx="99" cy="91" r="1.5" fill="#FFFFFF"/>
+                            <!-- Pipi Merah Jambu -->
+                            <ellipse cx="41" cy="102" rx="9" ry="5" fill="#FF1493" opacity="0.5"/>
+                            <ellipse cx="111" cy="102" rx="9" ry="5" fill="#FF1493" opacity="0.5"/>
+                            <!-- Senyuman Manis -->
+                            <path d="M68,106 Q76,116 84,106" fill="#FF69B4" stroke="#9F1239" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Tangan Memegang Hati -->
+                            <circle cx="28" cy="168" r="14" fill="#FFE8DC" stroke="#FDBA74" stroke-width="2"/>
+                        </g>
+
+                        <!-- HATI BESAR BERCAHAYA DI TENGAH -->
+                        <g transform="translate(300, 325)">
+                            <g class="animate-heartbeat">
+                                <path d="M0,38 C-48,4 -62,-32 -32,-52 C-14,-64 0,-48 0,-36 C0,-48 14,-64 32,-52 C62,-32 48,4 0,38 Z" 
+                                      fill="url(#heartGlowGrad)" stroke="#FFFFFF" stroke-width="4" filter="url(#softGlow)"/>
+                                <!-- Kilauan pada Hati -->
+                                <path d="M-28,-38 Q-36,-26 -26,-16" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+                            </g>
+                        </g>
+
+                        <!-- Bintang & Hati Kecil Terapung Sekitar Ilustrasi -->
+                        <path class="sparkle-star" d="M300 75 L305 88 L318 93 L305 98 L300 111 L295 98 L282 93 L295 88 Z" fill="#FACC15"/>
+                        <path class="sparkle-star" style="animation-delay: 0.6s" d="M165 135 L168 144 L177 147 L168 150 L165 159 L162 150 L153 147 L162 144 Z" fill="#FF1493"/>
+                        <path class="sparkle-star" style="animation-delay: 1.2s" d="M435 145 L438 154 L447 157 L438 160 L435 169 L432 160 L423 157 L432 154 Z" fill="#FF69B4"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. BAHAGIAN TEROKA JODOH (INTERACTIVE SWIPE / MATCH CARDS)
+    ====================================================================== -->
+    <section id="teroka" class="relative z-10 max-w-6xl mx-auto px-4 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+            <span class="inline-block bg-pink-100 text-pinkDeep font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full border border-pink-300">
+                💘 Teroka Jodoh Hari Ini
+            </span>
+            <h2 class="font-cartoon text-3xl sm:text-4xl font-bold text-rose-950">
+                Leret & Temui Si Dia Yang Istimewa
+            </h2>
+            <p class="text-rose-800/85 font-semibold text-sm sm:text-base">
+                Tekan butang <span class="text-pinkDeep font-bold">Suka (♥)</span> atau <span class="text-amber-500 font-bold">Super Suka (★)</span> untuk mula berpadanan dan bersembang!
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Kolum Kiri: Kad Profil Interaktif -->
+            <div class="lg:col-span-7 flex flex-col items-center">
+                <div id="card-stage" class="relative w-full max-w-md h-[530px] sm:h-[550px]">
+                    <!-- Kad Profil Akan Dirender Secara Dinamik Oleh JS Di Sini -->
+                </div>
+
+                <!-- Butang Kawalan Leret (Langkau, Super Suka, Suka) -->
+                <div id="swipe-controls" class="flex items-center justify-center gap-5 sm:gap-7 mt-6">
+                    <!-- Butang Langkau (X) -->
+                    <button onclick="handleSwipe('left')" aria-label="Langkau" class="group w-16 h-16 rounded-full bg-white border-2 border-rose-200 shadow-lg flex items-center justify-center text-rose-400 hover:text-rose-600 hover:border-rose-400 hover:scale-110 active:scale-95 transition-all">
+                        <svg class="w-8 h-8 transition-transform group-hover:rotate-12" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+
+                    <!-- Butang Super Suka (Bintang) -->
+                    <button onclick="handleSwipe('super')" aria-label="Super Suka" class="group w-14 h-14 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 border-2 border-white shadow-lg flex items-center justify-center text-white hover:scale-115 active:scale-95 transition-all">
+                        <svg class="w-7 h-7 transition-transform group-hover:rotate-45" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Butang Suka (Hati) -->
+                    <button onclick="handleSwipe('right')" aria-label="Suka" class="group w-16 h-16 rounded-full bg-gradient-to-tr from-pinkDeep to-pinkHot border-2 border-white shadow-xl shadow-pink-500/30 flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all">
+                        <svg class="w-8 h-8 transition-transform group-hover:scale-125" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kolum Kanan: Senarai Padanan Anda (Matches) -->
+            <div id="padanan-saya" class="lg:col-span-5 glass-pink rounded-3xl p-6 space-y-5">
+                <div class="flex items-center justify-between border-b-2 border-pink-200/80 pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">💝</span>
+                        <div>
+                            <h3 class="font-cartoon text-xl font-bold text-rose-950">Padanan Romantik Anda</h3>
+                            <p class="text-xs font-semibold text-rose-700">Klik pada pasangan untuk mula bersembang</p>
+                        </div>
+                    </div>
+                    <span id="match-count-pill" class="bg-pinkDeep text-white font-cartoon text-sm px-3 py-1 rounded-full shadow">
+                        2 Padan
+                    </span>
+                </div>
+
+                <!-- Senarai Avatar Padanan -->
+                <div id="matches-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                    <!-- Dirender oleh JavaScript -->
+                </div>
+
+                <!-- Tip Romantik -->
+                <div class="bg-gradient-to-r from-pink-100 to-rose-100 border border-pink-300 rounded-2xl p-4 flex items-start gap-3">
+                    <span class="text-2xl">💡</span>
+                    <p class="text-xs font-semibold text-rose-900 leading-relaxed">
+                        <strong class="text-pinkDeep">Tip TemuManis:</strong> Hantar pelekat kartun comel dalam bilik sembang untuk meningkatkan peluang balasan pantas sebanyak 85%!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. BAHAGIAN CARA BERFUNGSI (3 KAD KARTUN ANIMASI)
+    ====================================================================== -->
+    <section id="cara-berfungsi" class="relative z-10 max-w-6xl mx-auto px-4 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <span class="inline-block bg-white/90 text-pinkDeep font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full border border-pink-300 shadow-sm">
+                🎀 Mudah & Menyeronokkan
+            </span>
+            <h2 class="font-cartoon text-3xl sm:text-4xl font-bold text-rose-950">
+                Bagaimana TemuManis Berfungsi?
+            </h2>
+            <p class="text-rose-800/85 font-semibold">
+                Tiga langkah comel untuk memulakan kisah cinta animasi anda hari ini.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <!-- Langkah 1 -->
+            <div class="glass-pink rounded-3xl p-7 text-center space-y-4 hover:-translate-y-2 transition-transform duration-300 group">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-pink-200 to-rose-300 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+                    <svg class="w-12 h-12 text-pinkDeep" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                    </svg>
+                </div>
+                <div class="inline-block bg-pinkDeep text-white font-cartoon text-xs px-3 py-1 rounded-full">
+                    Langkah 1
+                </div>
+                <h3 class="font-cartoon text-2xl font-bold text-rose-950">
+                    1. Cipta Avatar Kartun
+                </h3>
+                <p class="text-sm font-semibold text-rose-800/85 leading-relaxed">
+                    Pilih watak chibi HD anda, gayakan personaliti unik, dan kongsi minat kegemaran tanpa tekanan foto sebenar.
+                </p>
+            </div>
+
+            <!-- Langkah 2 -->
+            <div class="glass-pink rounded-3xl p-7 text-center space-y-4 hover:-translate-y-2 transition-transform duration-300 group">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-rose-200 to-pink-400 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+                    <svg class="w-12 h-12 text-white animate-heartbeat" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+                <div class="inline-block bg-pinkDeep text-white font-cartoon text-xs px-3 py-1 rounded-full">
+                    Langkah 2
+                </div>
+                <h3 class="font-cartoon text-2xl font-bold text-rose-950">
+                    2. Leret & Padankan
+                </h3>
+                <p class="text-sm font-semibold text-rose-800/85 leading-relaxed">
+                    Terokai profil comel di seluruh Malaysia. Apabila kedua-dua pihak menekan Suka, magis "Ia Padan!" akan muncul!
+                </p>
+            </div>
+
+            <!-- Langkah 3 -->
+            <div class="glass-pink rounded-3xl p-7 text-center space-y-4 hover:-translate-y-2 transition-transform duration-300 group">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-fuchsia-200 to-pink-300 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
+                    <svg class="w-12 h-12 text-pinkDeep" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/>
+                    </svg>
+                </div>
+                <div class="inline-block bg-pinkDeep text-white font-cartoon text-xs px-3 py-1 rounded-full">
+                    Langkah 3
+                </div>
+                <h3 class="font-cartoon text-2xl font-bold text-rose-950">
+                    3. Sembang Romantik
+                </h3>
+                <p class="text-sm font-semibold text-rose-800/85 leading-relaxed">
+                    Berbual dalam bilik sembang bertema merah jambu, hantar pelekat cinta eksklusif, dan rancang temu janji impian anda.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER ROMANTIK
+    ====================================================================== -->
+    <footer class="relative z-10 mt-10 border-t-2 border-pink-200 bg-white/75 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">💖</span>
+                <span class="font-cartoon text-xl font-bold text-pinkDeep">TemuManis</span>
+                <span class="text-xs font-bold text-rose-700">© 2026 Hak Cipta Terpelihara</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-rose-800">
+                <a href="#teroka" class="hover:text-pinkDeep">Teroka Jodoh</a>
+                <a href="#cara-berfungsi" class="hover:text-pinkDeep">Cara Berfungsi</a>
+                <button onclick="openAuthModal()" class="hover:text-pinkDeep">Cipta Profil</button>
+                <span class="text-pinkDeep">Dibina dengan penuh kasih sayang 🌸</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL POPUP: "IA PADAN! (IT'S A MATCH!)"
+    ====================================================================== -->
+    <div id="match-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-rose-950/60 backdrop-blur-sm">
+        <div class="relative w-full max-w-md bg-gradient-to-b from-white via-pink-50 to-pink-100 border-4 border-pinkHot rounded-[2.2rem] p-7 text-center shadow-2xl animate-pop-in overflow-hidden">
+            <!-- Dekorasi Bintang & Hati -->
+            <div class="absolute -top-6 -left-6 w-24 h-24 bg-pink-300/40 rounded-full blur-xl"></div>
+            <div class="absolute -bottom-6 -right-6 w-28 h-28 bg-rose-300/40 rounded-full blur-xl"></div>
+
+            <div class="inline-block bg-gradient-to-r from-pinkDeep to-pinkHot text-white font-cartoon text-sm px-4 py-1 rounded-full shadow mb-3 animate-bounce">
+                🎉 TAHNIAH! HATI BERTAUT 🎉
+            </div>
+
+            <h2 class="font-cartoon text-4xl sm:text-5xl font-bold bg-gradient-to-r from-pinkDeep via-rose-500 to-pinkHot bg-clip-text text-transparent mb-2">
+                Ia Padan!
+            </h2>
+            <p id="match-subtitle" class="text-sm font-bold text-rose-800 mb-6">
+                Anda dan Aisyah saling menyukai antara satu sama lain!
+            </p>
+
+            <!-- Dua Avatar Chibi Bersebelahan Dengan Hati Berdenyut -->
+            <div class="flex items-center justify-center gap-4 my-6 relative">
+                <!-- Avatar Pengguna -->
+                <div class="w-28 h-28 rounded-full border-4 border-white bg-gradient-to-tr from-pink-200 to-rose-200 shadow-lg overflow-hidden flex items-center justify-center">
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <circle cx="60" cy="60" r="58" fill="#FCE7F3"/>
+                        <path d="M25,115 C25,85 95,85 95,115 Z" fill="#EC4899"/>
+                        <ellipse cx="60" cy="56" rx="34" ry="31" fill="#FFE4D6"/>
+                        <path d="M25,52 C25,22 45,14 60,15 C75,14 95,22 95,52 C85,35 70,30 60,36 C50,30 35,35 25,52 Z" fill="#311042"/>
+                        <circle cx="48" cy="56" r="5" fill="#1E1B4B"/><circle cx="46" cy="54" r="2" fill="#FFF"/>
+                        <circle cx="72" cy="56" r="5" fill="#1E1B4B"/><circle cx="70" cy="54" r="2" fill="#FFF"/>
+                        <ellipse cx="39" cy="65" rx="6" ry="3" fill="#FF69B4" opacity="0.6"/>
+                        <ellipse cx="81" cy="65" rx="6" ry="3" fill="#FF69B4" opacity="0.6"/>
+                        <path d="M54,68 Q60,75 66,68" fill="none" stroke="#9F1239" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Ikon Hati Tengah -->
+                <div class="z-10 -mx-5 w-14 h-14 rounded-full bg-white shadow-xl flex items-center justify-center border-2 border-pinkHot animate-heartbeat">
+                    <span class="text-3xl">💖</span>
+                </div>
+
+                <!-- Avatar Pasangan Padan -->
+                <div id="match-modal-avatar" class="w-28 h-28 rounded-full border-4 border-white bg-gradient-to-tr from-rose-200 to-pink-300 shadow-lg overflow-hidden flex items-center justify-center">
+                    <!-- SVG Avatar Pasangan Diisi JS -->
+                </div>
+            </div>
+
+            <div class="space-y-3 pt-2">
+                <button id="match-chat-now-btn" class="w-full btn-cartoon bg-gradient-to-r from-pinkDeep to-pinkHot text-white font-cartoon text-lg font-semibold py-3.5 rounded-full flex items-center justify-center gap-2">
+                    <span>💌 Hantar Mesej Manis Sekarang</span>
+                </button>
+                <button onclick="closeMatchModal()" class="w-full py-2.5 text-sm font-bold text-rose-700 hover:text-pinkDeep transition">
+                    Terus Meneroka Profil Lain
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LACI SEMBANG LANGSUNG: "MESEJ MANIS" (MINI LIVE CHAT DRAWER)
+    ====================================================================== -->
+    <div id="chat-drawer" class="fixed inset-0 z-50 hidden justify-end bg-rose-950/45 backdrop-blur-xs">
+        <div class="w-full max-w-md bg-gradient-to-b from-pinkPastel to-white h-full shadow-2xl border-l-4 border-pinkHot flex flex-col animate-pop-in">
+            
+            <!-- Header Sembang -->
+            <div class="bg-gradient-to-r from-pinkDeep to-pinkHot text-white p-4 flex items-center justify-between shadow-md">
+                <div class="flex items-center gap-3">
+                    <div id="chat-active-avatar" class="w-12 h-12 rounded-full bg-white border-2 border-pink-200 overflow-hidden flex-shrink-0">
+                        <!-- Avatar aktif -->
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h3 id="chat-active-name" class="font-cartoon text-lg font-bold">Aisyah, 23</h3>
+                            <span class="w-2.5 h-2.5 bg-emerald-300 rounded-full border border-white"></span>
+                        </div>
+                        <p id="chat-active-status" class="text-xs text-pink-100 font-semibold">Dalam talian • Sedang tersenyum 💕</p>
+                    </div>
+                </div>
+                <button onclick="closeChatDrawer()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Penukar Pasangan Padan (Horizontal Pills) -->
+            <div id="chat-match-tabs" class="bg-pink-100/80 px-3 py-2.5 flex items-center gap-2 overflow-x-auto border-b border-pink-200">
+                <!-- Tab pasangan diisi oleh JS -->
+            </div>
+
+            <!-- Paparan Mesej -->
+            <div id="chat-messages-box" class="flex-1 p-4 overflow-y-auto space-y-3 bg-[radial-gradient(#FFB6C1_1px,transparent_1px)] [background-size:20px_20px]">
+                <!-- Mesej diisi oleh JS -->
+            </div>
+
+            <!-- Bar Pelekat Cinta Pantas (Quick Love Stickers) -->
+            <div class="px-3 py-2 bg-pink-50 border-t border-pink-200 flex items-center gap-2 overflow-x-auto">
+                <span class="text-[11px] font-bold text-pinkDeep whitespace-nowrap">Pelekat:</span>
+                <button onclick="sendSticker('💖 Hai si comel!')" class="px-2.5 py-1 bg-white hover:bg-pink-100 border border-pink-300 rounded-full text-xs font-bold text-rose-900 whitespace-nowrap transition">💖 Hai si comel!</button>
+                <button onclick="sendSticker('🌹 Bunga untuk awak!')" class="px-2.5 py-1 bg-white hover:bg-pink-100 border border-pink-300 rounded-full text-xs font-bold text-rose-900 whitespace-nowrap transition">🌹 Bunga untuk awak!</button>
+                <button onclick="sendSticker('🧋 Jom minum boba?')" class="px-2.5 py-1 bg-white hover:bg-pink-100 border border-pink-300 rounded-full text-xs font-bold text-rose-900 whitespace-nowrap transition">🧋 Jom boba?</button>
+                <button onclick="sendSticker('🥰✨ Comelnya avatar awak!')" class="px-2.5 py-1 bg-white hover:bg-pink-100 border border-pink-300 rounded-full text-xs font-bold text-rose-900 whitespace-nowrap transition">🥰 Comelnya!</button>
+            </div>
+
+            <!-- Input Mesej -->
+            <form onsubmit="handleSendMessage(event)" class="p-3 bg-white border-t-2 border-pink-200 flex items-center gap-2">
+                <input id="chat-input" type="text" placeholder="Tulis mesej manis anda..." autocomplete="off"
+                       class="flex-1 bg-pink-50 border-2 border-pink-200 focus:border-pinkDeep focus:outline-none rounded-full px-4 py-2.5 text-sm font-semibold text-rose-950 placeholder-rose-400">
+                <button type="submit" class="btn-cartoon bg-gradient-to-r from-pinkDeep to-pinkHot text-white p-3 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5 transform rotate-45 -translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL DAFTAR / CIPTA AVATAR KARTUN
+    ====================================================================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-rose-950/60 backdrop-blur-sm">
+        <div class="relative w-full max-w-md glass-pink bg-white rounded-[2rem] p-7 shadow-2xl animate-pop-in">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pink-100 text-pinkDeep hover:bg-pink-200 flex items-center justify-center font-bold">
+                ✕
+            </button>
+            <div class="text-center space-y-2 mb-6">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-pinkDeep to-pinkHot text-white flex items-center justify-center text-3xl shadow-lg">
+                    🎀
+                </div>
+                <h3 class="font-cartoon text-2xl font-bold text-rose-950">Sertai Dunia TemuManis</h3>
+                <p class="text-xs font-bold text-rose-700">Cipta profil kartun anda dalam 30 saat sahaja!</p>
+            </div>
+
+            <form onsubmit="handleRegisterSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-rose-900 mb-1">Nama Samaran Kartun</label>
+                    <input type="text" required placeholder="Contoh: Putera Boba / Puteri Mawar" class="w-full bg-pink-50 border-2 border-pink-200 focus:border-pinkDeep focus:outline-none rounded-2xl px-4 py-2.5 text-sm font-semibold">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-rose-900 mb-1">Umur</label>
+                        <input type="number" min="18" max="60" value="24" required class="w-full bg-pink-50 border-2 border-pink-200 focus:border-pinkDeep focus:outline-none rounded-2xl px-4 py-2.5 text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-rose-900 mb-1">Lokasi</label>
+                        <select class="w-full bg-pink-50 border-2 border-pink-200 focus:border-pinkDeep focus:outline-none rounded-2xl px-3 py-2.5 text-sm font-semibold">
+                            <option>Kuala Lumpur</option>
+                            <option>Johor Bahru</option>
+                            <option>Pulau Pinang</option>
+                            <option>Shah Alam</option>
+                            <option>Kota Kinabalu</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-rose-900 mb-1">Pilih Gaya Avatar Chibi</label>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                        <label class="cursor-pointer border-2 border-pinkDeep bg-pink-100 rounded-2xl p-2">
+                            <input type="radio" name="avatarStyle" checked class="hidden">
+                            🌸 Manis Pastel
+                        </label>
+                        <label class="cursor-pointer border-2 border-pink-200 hover:border-pinkHot rounded-2xl p-2">
+                            <input type="radio" name="avatarStyle" class="hidden">
+                            ✨ Bintang Pop
+                        </label>
+                        <label class="cursor-pointer border-2 border-pink-200 hover:border-pinkHot rounded-2xl p-2">
+                            <input type="radio" name="avatarStyle" class="hidden">
+                            🧸 Comel Gebu
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="w-full btn-cartoon bg-gradient-to-r from-pinkDeep to-pinkHot text-white font-cartoon text-lg font-semibold py-3.5 rounded-full mt-2">
+                    Mula Pengembaraan Cinta 💖
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION BOX (PENGGANTI ALERT)
+    ====================================================================== -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+        <div id="toast-content" class="bg-rose-950/90 text-white border-2 border-pinkHot px-5 py-3 rounded-full shadow-xl font-bold text-sm flex items-center gap-2">
+            <span>💖</span>
+            <span id="toast-text">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SKRIP INTERAKTIF JAVASCRIPT
+    ====================================================================== -->
+    <script>
+        // 1. Pangkalan Data Profil Kartun HD Malaysia
+        let profiles = [];
+
+        // 2. State Aplikasi
+        let currentIndex = 0;
+        let matchedUsers = [];
+        let activeChatUserId = null;
+        const API_BASE = "https://fuzzy-robot.lamanchatchatsosial.workers.dev";
+        const conversationIds = {};
+        let lastMatchedProfile = null;
+
+        // 3. Jana Hati Terapung Secara Dinamik Di Latar Belakang
+        function initFloatingHearts() {
+            const container = document.getElementById('floating-hearts-container');
+            const heartColors = ['#FF69B4', '#FF1493', '#FFB6C1', '#F43F5E', '#FB7185'];
+            
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'rising-heart';
+                const size = Math.floor(Math.random() * 22) + 14;
+                const left = Math.floor(Math.random() * 98);
+                const duration = Math.floor(Math.random() * 12) + 12;
+                const delay = Math.floor(Math.random() * 15);
+                const color = heartColors[i % heartColors.length];
+
+                heart.style.left = `${left}vw`;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `-${delay}s`;
+                heart.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" opacity="0.45"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                container.appendChild(heart);
+            }
+        }
+
+        // 4. Render Kad Profil Aktif Di Pentas Leret
+        function renderSwipeCard() {
+            const stage = document.getElementById('card-stage');
+            const controls = document.getElementById('swipe-controls');
+
+            if (currentIndex >= profiles.length) {
+                stage.innerHTML = `
+                    <div class="w-full h-full glass-pink rounded-[2.2rem] p-8 flex flex-col items-center justify-center text-center space-y-5 animate-pop-in">
+                        <div class="w-24 h-24 rounded-full bg-pink-100 flex items-center justify-center text-5xl animate-bounce">
+                            🌸
+                        </div>
+                        <h3 class="font-cartoon text-2xl font-bold text-rose-950">
+                            Semua Profil Telah Diterokai!
+                        </h3>
+                        <p class="text-sm font-semibold text-rose-800 max-w-xs">
+                            Anda telah melihat semua pasangan berdekatan. Muat semula senarai untuk meneroka lagi!
+                        </p>
+                        <button onclick="resetDeck()" class="btn-cartoon bg-gradient-to-r from-pinkDeep to-pinkHot text-white font-cartoon px-7 py-3 rounded-full">
+                            🔄 Muat Semula Profil
+                        </button>
+                    </div>
+                `;
+                controls.classList.add('opacity-40', 'pointer-events-none');
+                return;
+            }
+
+            controls.classList.remove('opacity-40', 'pointer-events-none');
+            const person = profiles[currentIndex];
+            const nextPerson = profiles[currentIndex + 1];
+
+            let nextCardHTML = '';
+            if (nextPerson) {
+                nextCardHTML = `
+                    <div class="absolute inset-0 scale-95 translate-y-3 opacity-60 glass-pink rounded-[2.2rem] pointer-events-none transition-all"></div>
+                `;
+            }
+
+            stage.innerHTML = `
+                ${nextCardHTML}
+                <div id="active-profile-card" class="relative w-full h-full glass-pink bg-white/90 rounded-[2.2rem] overflow-hidden flex flex-col justify-between shadow-2xl border-4 border-white select-none">
+                    <!-- Bahagian Atas: Avatar Kartun HD -->
+                    <div class="relative h-64 sm:h-72 bg-gradient-to-br ${person.bgGradient} flex items-center justify-center p-4 overflow-hidden">
+                        <!-- Lencana Status Aktif -->
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                            <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                            <span class="text-xs font-bold text-rose-900">Aktif Sekarang</span>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-pinkDeep/90 text-white px-3 py-1 rounded-full text-xs font-bold shadow">
+                            📍 ${person.distance}
+                        </div>
+
+                        <!-- Avatar SVG -->
+                        <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-full border-4 border-white shadow-xl overflow-hidden bg-white animate-float-medium">
+                            ${person.avatarSVG}
+                        </div>
+                    </div>
+
+                    <!-- Bahagian Bawah: Maklumat & Minat -->
+                    <div class="p-6 flex-1 flex flex-col justify-between bg-white/95">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-cartoon text-2xl sm:text-3xl font-bold text-rose-950">
+                                    ${person.name}, <span class="text-pinkDeep">${person.age}</span>
+                                </h3>
+                                <span class="text-xs font-bold bg-pink-100 text-pinkDeep px-2.5 py-1 rounded-full">
+                                    ${person.location}
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-rose-800/90 leading-relaxed mt-2">
+                                ${person.bio}
+                            </p>
+                        </div>
+
+                        <!-- Tag Minat -->
+                        <div class="flex flex-wrap gap-1.5 pt-3">
+                            ${person.tags.map(tag => `
+                                <span class="text-xs font-bold bg-pinkPastel text-rose-900 border border-pink-200 px-3 py-1 rounded-full">
+                                    ${tag}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 5. Logik Leret Kad (Suka, Super Suka, Langkau)
+        function handleSwipe(direction) {
+            if (currentIndex >= profiles.length) return;
+            const card = document.getElementById('active-profile-card');
+            const person = profiles[currentIndex];
+
+            if (!card) return;
+
+            if (direction === 'left') {
+                card.classList.add('swipe-left');
+                showToast(`Melangkau ${person.name} 👋`);
+            } else if (direction === 'right') {
+                card.classList.add('swipe-right');
+                processMatch(person, false);
+            } else if (direction === 'super') {
+                card.classList.add('swipe-super');
+                processMatch(person, true);
+            }
+
+            setTimeout(() => {
+                currentIndex++;
+                renderSwipeCard();
+            }, 520);
+        }
+
+        function processMatch(person, isSuper) {
+            const alreadyMatched = matchedUsers.some(u => u.id === person.id);
+            if (!alreadyMatched) {
+                matchedUsers.unshift({
+                    ...person,
+                    messages: [
+                        {
+                            sender: "them",
+                            text: isSuper 
+                                ? `Wah! Terima kasih untuk Super Suka bintang tu! 🌟💖 Senangnya hati saya!` 
+                                : person.replies[0],
+                            time: "Baru sahaja"
+                        }
+                    ]
+                });
+                renderMatchesList();
+            }
+
+            lastMatchedProfile = person;
+            setTimeout(() => {
+                openMatchModal(person, isSuper);
+            }, 400);
+        }
+
+        function resetDeck() {
+            currentIndex = 0;
+            renderSwipeCard();
+            showToast("Profil segar telah dimuatkan! ✨");
+        }
+
+        // 6. Render Senarai Padanan (Matches List)
+        function renderMatchesList() {
+            const listEl = document.getElementById('matches-list');
+            const badgeNav = document.getElementById('nav-match-badge');
+            const badgeMobile = document.getElementById('mobile-match-badge');
+            const pill = document.getElementById('match-count-pill');
+
+            badgeNav.textContent = matchedUsers.length;
+            badgeMobile.textContent = matchedUsers.length;
+            pill.textContent = `${matchedUsers.length} Padan`;
+
+            listEl.innerHTML = matchedUsers.map(user => {
+                const lastMsg = user.messages[user.messages.length - 1];
+                return `
+                    <div onclick="openChatWithUser(${user.id})" class="cursor-pointer bg-white/90 hover:bg-pink-50 border-2 border-pink-200 hover:border-pinkHot rounded-2xl p-3 flex items-center justify-between gap-3 transition-all group shadow-xs">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="relative w-14 h-14 rounded-full border-2 border-pinkHot overflow-hidden flex-shrink-0 bg-pink-100 group-hover:scale-105 transition-transform">
+                                ${user.avatarSVG}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h4 class="font-cartoon font-bold text-rose-950 truncate">${user.name}, ${user.age}</h4>
+                                    <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                                </div>
+                                <p class="text-xs font-semibold text-rose-700 truncate">
+                                    ${lastMsg ? lastMsg.text : 'Klik untuk mula bersembang!'}
+                                </p>
+                            </div>
+                        </div>
+                        <span class="flex-shrink-0 bg-pink-100 group-hover:bg-pinkDeep text-pinkDeep group-hover:text-white text-xs font-bold px-3 py-1.5 rounded-full transition-colors">
+                            Sembang 💬
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 7. Modal "Ia Padan!"
+        function openMatchModal(person, isSuper) {
+            const modal = document.getElementById('match-modal');
+            const subtitle = document.getElementById('match-subtitle');
+            const avatarBox = document.getElementById('match-modal-avatar');
+            const chatBtn = document.getElementById('match-chat-now-btn');
+
+            subtitle.textContent = isSuper 
+                ? `Super Suka anda memikat hati ${person.name}!` 
+                : `Anda dan ${person.name} saling menyukai antara satu sama lain!`;
+            avatarBox.innerHTML = person.avatarSVG;
+
+            chatBtn.onclick = () => {
+                closeMatchModal();
+                openChatWithUser(person.id);
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMatchModal() {
+            const modal = document.getElementById('match-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 8. Laci Sembang Langsung ("Mesej Manis")
+        function openChatDrawer() {
+            const drawer = document.getElementById('chat-drawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            renderChatInterface();
+        }
+
+        function closeChatDrawer() {
+            const drawer = document.getElementById('chat-drawer');
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+        }
+
+        function openChatWithUser(userId) {
+            activeChatUserId = userId;
+            openChatDrawer();
+        }
+
+        function renderChatInterface() {
+            const activeUser = matchedUsers.find(u => u.id === activeChatUserId) || matchedUsers[0];
+            if (!activeUser) return;
+            activeChatUserId = activeUser.id;
+
+            // Header Info
+            document.getElementById('chat-active-avatar').innerHTML = activeUser.avatarSVG;
+            document.getElementById('chat-active-name').textContent = `${activeUser.name}, ${activeUser.age}`;
+            document.getElementById('chat-active-status').textContent = `${activeUser.location} • Dalam talian 💕`;
+
+            // Render Tabs Padanan
+            const tabsEl = document.getElementById('chat-match-tabs');
+            tabsEl.innerHTML = matchedUsers.map(u => {
+                const isActive = u.id === activeUser.id;
+                return `
+                    <button onclick="openChatWithUser(${u.id})" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition ${isActive ? 'bg-pinkDeep text-white shadow' : 'bg-white text-rose-900 border border-pink-200 hover:bg-pink-50'}">
+                        <span>💖</span>
+                        <span>${u.name.split(' ')[0]}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Render Mesej
+            const msgBox = document.getElementById('chat-messages-box');
+            msgBox.innerHTML = activeUser.messages.map(m => {
+                if (m.sender === 'me') {
+                    return `
+                        <div class="flex flex-col items-end">
+                            <div class="max-w-[80%] bg-gradient-to-r from-pinkDeep to-pinkHot text-white px-4 py-2.5 rounded-2xl rounded-br-none shadow-md text-sm font-semibold">
+                                ${m.text}
+                            </div>
+                            <span class="text-[10px] font-bold text-rose-500 mt-1">${m.time}</span>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="flex items-end gap-2">
+                            <div class="w-8 h-8 rounded-full overflow-hidden border border-pinkHot bg-white flex-shrink-0">
+                                ${activeUser.avatarSVG}
+                            </div>
+                            <div class="flex flex-col items-start max-w-[78%]">
+                                <div class="bg-white border-2 border-pink-200 text-rose-950 px-4 py-2.5 rounded-2xl rounded-bl-none shadow-xs text-sm font-semibold">
+                                    ${m.text}
+                                </div>
+                                <span class="text-[10px] font-bold text-rose-500 mt-1">${m.time}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            msgBox.scrollTop = msgBox.scrollHeight;
+        }
+
+        function handleSendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            sendChatText(text);
+            input.value = '';
+        }
+
+        function sendSticker(stickerText) {
+            sendChatText(stickerText);
+        }
+
+        function sendChatText(text) {
+            const user = matchedUsers.find(u => u.id === activeChatUserId);
+            if (!user) return;
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+
+            user.messages.push({ sender: 'me', text: text, time: timeStr });
+            renderChatInterface();
+            renderMatchesList();
+
+            // Simulasi Balasan Manis Automatik Dalam Bahasa Melayu
+            setTimeout(() => {
+                const replyPool = user.replies || ["Hehe comelnya awak ni! 💖"];
+                const randomReply = replyPool[Math.floor(Math.random() * replyPool.length)];
+                user.messages.push({
+                    sender: 'them',
+                    text: randomReply,
+                    time: new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })
+                });
+                renderChatInterface();
+                renderMatchesList();
+            }, 950);
+        }
+
+        // 9. Modal Pendaftaran & Notifikasi Toast
+        function openAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            closeAuthModal();
+            showToast("Selamat datang! Profil kartun HD anda telah dicipta 🎉💖");
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const textEl = document.getElementById('toast-text');
+            textEl.textContent = message;
+            box.classList.remove('opacity-0', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-4');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        // 10. Inisialisasi Aplikasi Ketika Halaman Dimuatkan
+        window.addEventListener('DOMContentLoaded', () => {
+            initFloatingHearts();
+            renderSwipeCard();
+            renderMatchesList();
+        });
+    
+        // ===== Sambungan sebenar ke Cloudflare Worker =====
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+
+        function profileAvatar(person) {
+            if (person.photo_url) return `<img src="${escapeHTML(person.photo_url)}" alt="${escapeHTML(person.name)}" class="w-full h-full object-cover">`;
+            return `<div class="w-full h-full flex items-center justify-center text-6xl bg-gradient-to-br from-pink-100 to-rose-200">🌸</div>`;
+        }
+
+        async function loadRealProfiles() {
+            const stage = document.getElementById('card-stage');
+            if (stage) stage.innerHTML = '<div class="glass-pink rounded-3xl p-8 text-center font-bold">Memuatkan profil… 💗</div>';
+            try {
+                const response = await fetch(`${API_BASE}/api/profiles`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                profiles = (Array.isArray(data) ? data : []).map(p => ({
+                    ...p,
+                    location: p.location || 'Malaysia',
+                    distance: 'Profil berdaftar',
+                    bio: p.description || 'Sedia untuk berkenalan dan berbual.',
+                    tags: [],
+                    bgGradient: 'from-pink-200 via-rose-100 to-amber-100',
+                    avatarSVG: profileAvatar(p),
+                    messages: []
+                }));
+                matchedUsers = profiles;
+                currentIndex = 0;
+                renderSwipeCard();
+                renderMatchesList();
+                if (!profiles.length) showToast('Belum ada profil aktif. Sila daftar profil melalui admin.');
+            } catch (error) {
+                console.error('Gagal memuatkan profil:', error);
+                if (stage) stage.innerHTML = '<div class="glass-pink rounded-3xl p-8 text-center"><h3 class="font-cartoon text-2xl font-bold">Profil belum dapat dimuatkan</h3><p class="mt-3 text-sm">Sambungan API belum tersedia. Cuba muat semula sebentar lagi.</p><button onclick="loadRealProfiles()" class="mt-5 btn-cartoon bg-pinkDeep text-white px-6 py-3 rounded-full">Cuba Lagi</button></div>';
+            }
+        }
+
+        function renderSwipeCard() {
+            const stage = document.getElementById('card-stage');
+            const controls = document.getElementById('swipe-controls');
+            if (!profiles.length) {
+                stage.innerHTML = '<div class="glass-pink rounded-[2rem] p-8 text-center"><div class="text-6xl">🌷</div><h3 class="font-cartoon text-2xl font-bold mt-4">Belum ada profil</h3><p class="mt-2 text-sm">Profil yang didaftarkan dan diaktifkan oleh admin akan muncul di sini.</p><button onclick="loadRealProfiles()" class="mt-5 btn-cartoon bg-pinkDeep text-white px-6 py-3 rounded-full">Muat Semula</button></div>';
+                if (controls) controls.classList.add('opacity-40','pointer-events-none');
+                return;
+            }
+            if (currentIndex >= profiles.length) currentIndex = 0;
+            if (controls) controls.classList.remove('opacity-40','pointer-events-none');
+            const person = profiles[currentIndex];
+            stage.innerHTML = `<div id="active-profile-card" class="relative w-full h-full glass-pink bg-white/90 rounded-[2.2rem] overflow-hidden flex flex-col justify-between shadow-2xl border-4 border-white">
+              <div class="relative h-64 sm:h-72 bg-gradient-to-br ${person.bgGradient} flex items-center justify-center p-4 overflow-hidden">
+                <div class="absolute top-4 left-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold">💗 Profil berdaftar</div>
+                <div class="w-48 h-48 rounded-full border-4 border-white shadow-xl overflow-hidden bg-white">${person.avatarSVG}</div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between bg-white/95">
+                <div><div class="flex items-center justify-between gap-2"><h3 class="font-cartoon text-2xl font-bold text-rose-950">${escapeHTML(person.name)}, <span class="text-pinkDeep">${escapeHTML(person.age || '')}</span></h3></div><p class="text-sm font-semibold text-rose-800 mt-3">${escapeHTML(person.bio)}</p></div>
+                <button onclick="openChatWithUser(${Number(person.id)})" class="mt-5 btn-cartoon bg-gradient-to-r from-pinkDeep to-pinkHot text-white font-cartoon text-lg py-3 rounded-full">💌 Chat Sekarang</button>
+              </div></div>`;
+        }
+
+        function renderMatchesList() {
+            const listEl = document.getElementById('matches-list');
+            const badgeNav = document.getElementById('nav-match-badge');
+            const badgeMobile = document.getElementById('mobile-match-badge');
+            const pill = document.getElementById('match-count-pill');
+            if (badgeNav) badgeNav.textContent = profiles.length;
+            if (badgeMobile) badgeMobile.textContent = profiles.length;
+            if (pill) pill.textContent = `${profiles.length} Profil`;
+            if (!listEl) return;
+            listEl.innerHTML = profiles.length ? profiles.map(user => `
+              <div onclick="openChatWithUser(${Number(user.id)})" class="cursor-pointer bg-white/90 hover:bg-pink-50 border-2 border-pink-200 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-xs">
+                <div class="flex items-center gap-3 min-w-0"><div class="w-14 h-14 rounded-full border-2 border-pinkHot overflow-hidden flex-shrink-0">${user.avatarSVG}</div><div class="min-w-0"><h4 class="font-cartoon font-bold text-rose-950">${escapeHTML(user.name)}, ${escapeHTML(user.age || '')}</h4><p class="text-xs font-semibold text-rose-700 truncate">${escapeHTML(user.bio)}</p></div></div>
+                <span class="bg-pinkDeep text-white text-xs font-bold px-3 py-1.5 rounded-full">Chat 💬</span>
+              </div>`).join('') : '<p class="text-sm text-rose-800 font-semibold">Belum ada profil aktif.</p>';
+        }
+
+        function processMatch(person) { openChatWithUser(person.id); }
+
+        function openChatDrawer() {
+            const drawer = document.getElementById('chat-drawer');
+            drawer.classList.remove('hidden'); drawer.classList.add('flex');
+            if (activeChatUserId == null && profiles.length) activeChatUserId = profiles[0].id;
+            renderChatInterface();
+        }
+
+        function openChatWithUser(userId) {
+            activeChatUserId = Number(userId);
+            openChatDrawer();
+        }
+
+        function renderChatInterface() {
+            const activeUser = profiles.find(u => Number(u.id) === Number(activeChatUserId));
+            if (!activeUser) {
+                document.getElementById('chat-active-name').textContent = 'Belum ada profil';
+                document.getElementById('chat-messages-box').innerHTML = '<p class="text-center text-sm p-6">Pilih profil untuk mula berbual.</p>';
+                document.getElementById('chat-match-tabs').innerHTML = '';
+                return;
+            }
+            document.getElementById('chat-active-avatar').innerHTML = activeUser.avatarSVG;
+            document.getElementById('chat-active-name').textContent = `${activeUser.name}${activeUser.age ? ', ' + activeUser.age : ''}`;
+            document.getElementById('chat-active-status').textContent = 'Mesej dihantar ke inbox profil';
+            document.getElementById('chat-match-tabs').innerHTML = profiles.map(u => `<button onclick="openChatWithUser(${Number(u.id)})" class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap ${Number(u.id)===Number(activeUser.id)?'bg-pinkDeep text-white':'bg-white text-rose-900 border border-pink-200'}">${escapeHTML(u.name)}</button>`).join('');
+            const messages = activeUser.messages || [];
+            document.getElementById('chat-messages-box').innerHTML = messages.map(m => `<div class="flex ${m.sender==='me'?'justify-end':'justify-start'}"><div class="max-w-[80%] ${m.sender==='me'?'bg-pinkDeep text-white':'bg-white border border-pink-200 text-rose-950'} px-4 py-2.5 rounded-2xl text-sm">${escapeHTML(m.text)}</div></div>`).join('') || '<p class="text-center text-xs text-rose-500">Mulakan perbualan dengan menghantar mesej 💗</p>';
+        }
+
+        async function sendChatText(messageText) {
+            const user = profiles.find(u => Number(u.id) === Number(activeChatUserId));
+            const message = String(messageText || '').trim();
+            if (!user || !message) return;
+            try {
+                const response = await fetch(`${API_BASE}/api/profiles/${Number(user.id)}/messages`, {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({name:'Pengunjung', message, conversation_id:conversationIds[user.id] || null})
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.error || `HTTP ${response.status}`);
+                if (result.conversation_id) conversationIds[user.id] = result.conversation_id;
+                user.messages = user.messages || [];
+                user.messages.push({sender:'me', text:message, time:new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'})});
+                renderChatInterface();
+                renderMatchesList();
+                showToast('Mesej dihantar ke inbox profil 💌');
+            } catch (error) {
+                console.error('Gagal hantar mesej:', error);
+                showToast('Mesej gagal dihantar. Semak sambungan Worker.');
+            }
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault(); closeAuthModal();
+            showToast('Pendaftaran profil dibuat secara peribadi melalui admin.');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initFloatingHearts();
+            loadRealProfiles();
+        });
+
+</script>
+</body>
+</html>
